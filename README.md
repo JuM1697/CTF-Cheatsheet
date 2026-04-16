@@ -1,2 +1,81 @@
 # CTF-Cheatsheet
-Personal step-by-step cheatsheet for CTFs
+
+This repository shall collect a various collection of commands and other useful tricks used during a CTF challenge.  
+
+# Quicklinks
+Here will be some links to either external or files inside this Repo that have been useful in the past.
+
+
+# Reconnaissance
+## Portscans
+First step is *always* to do proper reconnaisance.  
+For that proper port-scanning is recommended.
+
+```
+# Regular portscan, works for most use-cases
+nmap -sS -sV -A -O -Pn <target>
+
+# Scanning all the TCP ports available on the system
+nmap -p- <target>
+
+# Does further FTP enumeration using NMAP scripts
+nmap -p 21 <target> --script ftp-anon
+
+```
+
+## Web Content Discovery
+Searching for several directories available on a webserver.
+```
+# Regular command to use
+gobuster dir -u http://<target> -w <wordlist>
+
+# Example command referring to THM attack-box configuration
+gobuster dir -u http://10.10.10.1 -w /usr/share/wordlists/SecLists/Discovery/Web-Content/directory-list-2.3-small.txt
+
+# Also remember to search not only directories, but files inside directories, that have been discovered already!
+gobuster dir -u http://<target>/<discovered-directory> -w <wordlist> -x <file-extionsions-to-look-for>
+
+# Another Example
+gobuster dir -u http://10.10.10.1/scripts -w /usr/share/wordlists/SecLists/Discovery/Web-Content/directory-list-2.3-small.txt -x txt,php,conf,bk,log
+```
+
+## Web Vulnerability Scan
+Low-hanging fruits can be discovered this way, also sometimes finds interesting directories!
+```
+nikto -h http://<target>
+```
+
+## Detection of SQLi
+In many CTFs a SQL injection is possible at some point. Detecting it can be hard, but I have found a few things that helped me.  
+Inside the "(PayloadsAllTheThings)[https://github.com/swisskyrepo/PayloadsAllTheThings/]" Repository quite a few helpful lists are available, that can be used in combination with Burp for example.  
+One of the most useful files is located in Resources/AuthBypass.txt.  
+Usage:
+1. Open Burp and capture a request where the fields are filled which should be tested for injection.
+2. Send to Intruder
+3. Mark the field content (e.g.: <url>?user=admin becomes: <url>?user=admin§§)
+4. Load a desired wordlist (e.g. the one linked in this Repo)
+5. Don't forget Character Encoding, I usually do "Encode all Characters"
+6. ATTACK
+
+# Weaponization
+# Delivery
+# Exploitation
+## Privilege Escalation
+
+# Installation
+# Command & Control
+# Misc
+## List Creation
+You can create wordlists on-the-fly using crunch.  
+This can be particular useful when searching for custom file-extensions for example.
+
+```
+# Creates a wordlist containing characters from a to z (no capital letters) with a length from 1 to 3
+crunch 1 3 abcdefghijklmnopqrstuvwxyz > wordlist.txt
+
+# Creates a wordlist containing characters from a to z (including capital letters) with a length from 1 to 3
+crunch 1 3 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ > wordlist.txt
+
+# Creates a wordlist containing characters from a to z (including capital letters) and numbers with a length from 1 to 3
+crunch 1 3 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 > wordlist.txt
+```
