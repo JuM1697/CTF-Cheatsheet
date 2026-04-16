@@ -63,7 +63,7 @@ Usage:
 # Weaponization
 ## Web-Shells
 When Execution of payload is possible inside the WebApp, a Web-Shell might be the next step.  
-An exmaple file can be found [here](./Resources/php-web-shell.php) (needs to be edited).
+An exmaple file can be found [here](./Payloads/php-web-shell.php) (needs to be edited).
 
 # Delivery
 # Exploitation
