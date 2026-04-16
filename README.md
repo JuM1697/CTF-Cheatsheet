@@ -11,7 +11,7 @@ Here will be some links to either external or files inside this Repo that have b
 First step is *always* to do proper reconnaisance.  
 For that proper port-scanning is recommended.
 
-```
+```bash
 # Regular portscan, works for most use-cases
 nmap -sS -sV -A -O -Pn <target>
 
@@ -25,7 +25,8 @@ nmap -p 21 <target> --script ftp-anon
 
 ## Web Content Discovery
 Searching for several directories available on a webserver.
-```
+
+```bash
 # Regular command to use
 gobuster dir -u http://<target> -w <wordlist>
 
@@ -41,14 +42,15 @@ gobuster dir -u http://10.10.10.1/scripts -w /usr/share/wordlists/SecLists/Disco
 
 ## Web Vulnerability Scan
 Low-hanging fruits can be discovered this way, also sometimes finds interesting directories!
-```
+
+```bash
 nikto -h http://<target>
 ```
 
 ## Detection of SQLi
 In many CTFs a SQL injection is possible at some point. Detecting it can be hard, but I have found a few things that helped me.  
-Inside the "(PayloadsAllTheThings)[https://github.com/swisskyrepo/PayloadsAllTheThings/]" Repository quite a few helpful lists are available, that can be used in combination with Burp for example.  
-One of the most useful files is located in Resources/AuthBypass.txt.  
+Inside the "[PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/)" Repository quite a few helpful lists are available, that can be used in combination with Burp for example.  
+One of the most useful files is located in [Resources/AuthBypass.txt](./Resources/AuthBypass.txt).  
 Usage:
 1. Open Burp and capture a request where the fields are filled which should be tested for injection.
 2. Send to Intruder
@@ -69,7 +71,7 @@ Usage:
 You can create wordlists on-the-fly using crunch.  
 This can be particular useful when searching for custom file-extensions for example.
 
-```
+```bash
 # Creates a wordlist containing characters from a to z (no capital letters) with a length from 1 to 3
 crunch 1 3 abcdefghijklmnopqrstuvwxyz > wordlist.txt
 
