@@ -4,7 +4,8 @@ This repository shall collect a various collection of commands and other useful 
 
 # Quicklinks
 Here will be some links to either external or files inside this Repo that have been useful in the past.
-
+- Useful Wordlists and other Payloads: [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/)
+- [ReverseShellGenerator](https://www.revshells.com/)
 
 # Reconnaissance
 ## Portscans
@@ -60,6 +61,10 @@ Usage:
 6. ATTACK
 
 # Weaponization
+## Web-Shells
+When Execution of payload is possible inside the WebApp, a Web-Shell might be the next step.  
+An exmaple file can be found [here](./Resources/php-web-shell.php) (needs to be edited).
+
 # Delivery
 # Exploitation
 ## Privilege Escalation
