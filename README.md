@@ -86,3 +86,14 @@ crunch 1 3 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ > wordlist.txt
 # Creates a wordlist containing characters from a to z (including capital letters) and numbers with a length from 1 to 3
 crunch 1 3 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 > wordlist.txt
 ```
+
+## FFuF Testing of Existence
+Use-Case: I was searching for a file on a webserver. I knew the name, but not the extension that was chosen by the User.  
+So I came up with the following:
+1. Creating a wordlist with extensions (see crunch above)
+2. Feeding the data in FFuF
+
+```bash
+# The filename is "script" and the "FUZZ" part will be tested from the wordlist. -fc 404 means that this response code will be ignored.
+ffuf -u http://<target>/scripts/script.FUZZ -w extensions.txt -fc 404
+```
