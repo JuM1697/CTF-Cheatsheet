@@ -182,6 +182,56 @@ find / -writable 2>/dev/null | cut -d "/" -f 2,3 | grep -v proc | sort -u
 
 
 ### Windows
+#### Locations of stored Passwords
+- C:\Unattend.xml
+- C:\Windows\Panther\Unattend.xml
+- C:\Windows\Panther\Unattend\Unattend.xml
+- C:\Windows\system32\sysprep.inf
+- C:\Windows\system32\sysprep\sysprep.xml
+
+```pwsh
+# PowerShell History
+type %userprofile%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt
+
+# Stored Credentials
+cmdkey /list
+runas /savecred /user:admin cmd.exe
+
+# Proxy Passwords inside PuTTY
+reg query HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\ /f "Proxy" /s
+```
+
+IIS Configuration File locations:
+- C:\inetpub\wwwroot\web.config
+- C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\web.config
+
+#### Scheduled Tasks
+```pwsh
+# Show scheduled tasks
+schtasks
+
+# Check permissions of a file
+icacls <filename>
+```
+
+#### AlwaysElevatedInstall
+```pwsh
+# First Check:
+reg query HKCU\SOFTWARE\Policies\Microsoft\Windows\Installer
+reg query HKLM\\SOFTWARE\\Policies\\Microsoft\Windows\Installer
+```
+If both are set, create a msfvenom file (filetype .msi) which can be executed with elevated privileges.
+
+#### Priv2Admin
+Refer to [Priv2Admin](./Resources/Priv2Admin.md).
+
+#### WinPEAS
+The usage is similar to LinPEAS (see [above](#linpeas)).
+The files for windows are also located in the same place.  
+
+
+#### WES-NG (Windows Exploit Suggester - Next Generation)
+Refer to [wesng](https://github.com/bitsadmin/wesng)
 
 # Installation
 
