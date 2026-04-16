@@ -83,6 +83,20 @@ Usage:
 5. Don't forget Character Encoding, I usually do "Encode all Characters"
 6. ATTACK
 
+## Detection of SSTI Injection
+More payloads can be found at PayloadsAllTheThings
+
+```
+# Smarty
+{'Hello'|upper}
+
+# Jinja2
+{7*7}
+
+# Jade
+{{7*7}}
+```
+
 # Weaponization
 ## Web-Shells
 When Execution of payload is possible inside the WebApp, a Web-Shell might be the next step.  
