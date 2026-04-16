@@ -5,3 +5,4 @@ Here are a few more LinuxEnumeration Tools:
 - [LES](https://github.com/mzet-/linux-exploit-suggester) (Linux Exploit Suggester)
 - [Linux Smart Enumeration](https://github.com/diego-treitos/linux-smart-enumeration)
 - [Linux Priv Checker](https://github.com/linted/linuxprivchecker)
+- [pspy](https://github.com/DominicBreuker/pspy/)
