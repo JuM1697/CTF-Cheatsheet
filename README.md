@@ -213,7 +213,7 @@ bash build-alpine
 # To avoid that, run previously
 dos2unix 46978.sh
 # This will convert it to a unix-based file
-# (an already converted version is located [here](./Payloads/unix_converted_46978.sh) )
+# (an already converted version is located here: ./Payloads/unix_converted_46978.sh)
 # After that, continnue exploitation
 ./Exploit.sh -f <alpine-image-file>
 
